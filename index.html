@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 ─ Crewto 様 WEBデザイナー案件</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B1F3D;
+    --ocean: #14528C;
+    --teal: #2EC4B6;
+    --coral: #FF6B5B;
+    --mist: #E8EEF4;
+    --slate: #445069;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--slate);
+    background: var(--mist);
+    line-height:1.85;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.head-font{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    color: var(--navy);
+  }
+  .mono{
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.08em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(46,196,182,0.25), transparent 45%),
+      radial-gradient(circle at 20% 80%, rgba(255,107,91,0.18), transparent 40%),
+      linear-gradient(160deg, #081733 0%, #0B1F3D 45%, #123A63 100%);
+    color:#EAF1FA;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+  }
+  .compass{
+    position:absolute;
+    right:-120px;
+    top:50%;
+    transform:translateY(-50%);
+    width:520px;
+    height:520px;
+    border-radius:50%;
+    background:
+      conic-gradient(from 0deg,
+        rgba(255,255,255,0.06) 0deg 5deg,
+        transparent 5deg 40deg,
+        rgba(46,196,182,0.15) 40deg 45deg,
+        transparent 45deg 85deg,
+        rgba(255,107,91,0.15) 85deg 90deg,
+        transparent 90deg 130deg,
+        rgba(255,255,255,0.06) 130deg 135deg,
+        transparent 135deg 175deg,
+        rgba(46,196,182,0.15) 175deg 180deg,
+        transparent 180deg 220deg,
+        rgba(255,255,255,0.06) 220deg 225deg,
+        transparent 225deg 265deg,
+        rgba(255,107,91,0.15) 265deg 270deg,
+        transparent 270deg 310deg,
+        rgba(46,196,182,0.15) 310deg 315deg,
+        transparent 315deg 360deg);
+    border:1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 60px rgba(255,255,255,0.02), 0 0 120px rgba(46,196,182,0.08);
+  }
+  .compass::before{
+    content:"";
+    position:absolute;
+    inset:38%;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.25);
+  }
+  .compass::after{
+    content:"";
+    position:absolute;
+    top:50%; left:50%;
+    width:2px; height:70%;
+    background:linear-gradient(to bottom, var(--coral), transparent 60%);
+    transform:translate(-50%,-50%) rotate(35deg);
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    padding:120px 24px;
+  }
+  .badge-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 18px;
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:999px;
+    font-size:0.78rem;
+    margin-bottom:32px;
+    color:#BFD7EE;
+  }
+  .badge-tag .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 8px var(--teal);
+  }
+  .hero h1{
+    color:#fff;
+    font-size:clamp(2rem, 4.5vw, 3.4rem);
+    font-weight:900;
+    line-height:1.5;
+    max-width:640px;
+    margin-bottom:28px;
+    letter-spacing:0.02em;
+  }
+  .hero h1 span{
+    color:var(--teal);
+  }
+  .hero p.lead{
+    color:#C6D6E8;
+    max-width:520px;
+    font-size:1.02rem;
+    margin-bottom:12px;
+  }
+  .hero .from{
+    margin-top:40px;
+    font-size:0.85rem;
+    color:#8FA8C4;
+  }
+
+  /* ===== SECTION GENERAL ===== */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+  .sec-label{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .sec-label .num{
+    font-family:'Space Mono', monospace;
+    color:var(--coral);
+    font-size:0.85rem;
+  }
+  .sec-label .line{
+    flex:1;
+    max-width:60px;
+    height:1px;
+    background:var(--slate);
+    opacity:0.4;
+  }
+  .sec-title{
+    font-size:clamp(1.5rem,3vw,2.2rem);
+    font-weight:700;
+    margin-bottom:28px;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:#fff;
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:60px;
+    align-items:start;
+  }
+  .understand-quote{
+    font-size:1.25rem;
+    color:var(--navy);
+    font-weight:500;
+    line-height:2;
+    border-left:3px solid var(--teal);
+    padding-left:24px;
+    margin-bottom:24px;
+  }
+  .understand-list{
+    background:var(--mist);
+    border-radius:16px;
+    padding:36px;
+  }
+  .understand-list h3{
+    font-size:1rem;
+    margin-bottom:18px;
+  }
+  .understand-list ul{
+    list-style:none;
+  }
+  .understand-list li{
+    display:flex;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px dashed rgba(68,80,105,0.25);
+    font-size:0.92rem;
+  }
+  .understand-list li:last-child{border-bottom:none;}
+  .understand-list li::before{
+    content:"⚓";
+    color:var(--ocean);
+    font-size:0.85rem;
+  }
+
+  /* ===== VALUE CARDS ===== */
+  .value{
+    background:
+      linear-gradient(180deg, var(--mist) 0%, #DCE7F0 100%);
+  }
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    margin-top:20px;
+  }
+  .value-card{
+    background:#fff;
+    padding:36px 28px;
+    position:relative;
+    border-radius:6px;
+    box-shadow:0 14px 34px rgba(11,31,61,0.06);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 44px rgba(11,31,61,0.12);
+  }
+  .value-card .icon{
+    width:52px;height:52px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--ocean), var(--navy));
+    margin-bottom:20px;
+    position:relative;
+  }
+  .value-card .icon::after{
+    content:"";
+    position:absolute;
+    inset:14px;
+    border-radius:50%;
+    background:var(--teal);
+  }
+  .value-card h3{
+    font-size:1.05rem;
+    margin-bottom:12px;
+  }
+  .value-card p{
+    font-size:0.88rem;
+    color:var(--slate);
+  }
+  .value-card .tag{
+    position:absolute;
+    top:24px; right:24px;
+    font-size:0.7rem;
+    color:var(--coral);
+  }
+
+  /* ===== PROCESS ===== */
+  .process{
+    background:var(--navy);
+    color:#DCE7F0;
+    overflow:hidden;
+  }
+  .process .sec-title, .process .sec-label .num{color:#fff;}
+  .route{
+    position:relative;
+    margin-top:60px;
+    padding-left:20px;
+  }
+  .route::before{
+    content:"";
+    position:absolute;
+    left:29px;
+    top:10px;
+    bottom:10px;
+    width:2px;
+    background:repeating-linear-gradient(to bottom, var(--teal) 0 8px, transparent 8px 16px);
+  }
+  .route-step{
+    display:grid;
+    grid-template-columns:60px 1fr;
+    gap:24px;
+    margin-bottom:48px;
+    position:relative;
+  }
+  .route-step .point{
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--coral);
+    box-shadow:0 0 0 6px rgba(255,107,91,0.18);
+    margin-top:4px;
+    justify-self:center;
+  }
+  .route-step .content .stage{
+    font-size:0.75rem;
+    color:var(--teal);
+    margin-bottom:6px;
+  }
+  .route-step .content h3{
+    color:#fff;
+    font-size:1.1rem;
+    margin-bottom:8px;
+  }
+  .route-step .content p{
+    color:#AFC3DA;
+    font-size:0.9rem;
+    max-width:560px;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:
+      radial-gradient(circle at 30% 30%, rgba(46,196,182,0.15), transparent 50%),
+      linear-gradient(135deg, #0B1F3D, #14528C);
+    color:#fff;
+    text-align:center;
+  }
+  .closing h2{
+    color:#fff;
+    font-size:clamp(1.6rem,3.5vw,2.4rem);
+    margin-bottom:18px;
+  }
+  .closing p{
+    color:#C6D6E8;
+    max-width:520px;
+    margin:0 auto 40px;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--coral);
+    color:#fff;
+    padding:18px 42px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:1rem;
+    box-shadow:0 12px 30px rgba(255,107,91,0.35);
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .closing .footer-note{
+    margin-top:60px;
+    font-size:0.78rem;
+    color:#7C93B0;
+  }
+
+  footer{
+    background:#081733;
+    color:#6C86A6;
+    text-align:center;
+    padding:28px 0;
+    font-size:0.75rem;
+  }
+
+  @media (max-width:860px){
+    .understand-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr;}
+    .compass{width:340px;height:340px;right:-160px;}
+    section{padding:70px 0;}
+  }
+  @media (max-width:480px){
+    .hero-inner{padding:90px 20px;}
+    .route-step{grid-template-columns:40px 1fr;gap:14px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="compass"></div>
+  <div class="wrap hero-inner">
+    <div class="badge-tag"><span class="dot"></span> KAIROS PROPOSAL — for Crewto</div>
+    <h1>クルーは、途中で降ろされない。<br>だから、<span>長く漕げる手</span>を選ぶ。</h1>
+    <p class="lead">
+      バナー・LP・UIビジュアル。単発の依頼ではなく、船を進め続けるための"継続戦力"を探している——
+      Crewto様の募集要項から、私たちはそう読み取りました。
+    </p>
+    <p class="lead">
+      Kairosは、長期伴走を前提に、貴社のデザイン基準そのものを一緒に育てるチームです。
+    </p>
+    <div class="from mono">PROPOSAL BY KAIROS / WEB制作・システム開発チーム</div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="sec-label">
+      <span class="num mono">01 / UNDERSTANDING</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="sec-title">この募集の"行間"を、私たちはこう読みました。</h2>
+    <div class="understand-grid">
+      <div>
+        <p class="understand-quote">
+          「バナー／LP制作」と「UI・ビジュアルデザイン」が並列で募集されているのは、
+          単発の作業者ではなく、<strong>プロダクトの見え方全体に責任を持てる人</strong>を求めている証拠だと考えています。
+        </p>
+        <p style="margin-bottom:16px;">
+          さらに「長期参画想定」「外国籍不可」という条件からは、社内メンバーに近い距離感で、
+          スピード感・言語ニュアンス・意思決定の速さまで含めて任せられる相手を必要とされている印象を受けました。
+        </p>
+        <p>
+          Kairosは、単なる制作代行ではなく、貴社のブランド言語を理解し、
+          継続的にアウトプットの質を積み上げていくパートナーとしてご提案します。
+        </p>
+      </div>
+      <div class="understand-list">
+        <h3 class="head-font">募集要項から見える3つの前提</h3>
+        <ul>
+          <li>バナー／LPとUIの両方を扱える、越境できる設計力が必要</li>
+          <li>単発ではなく、継続的な発注・改善サイクルが前提</li>
+          <li>国内チームとの密なコミュニケーションが求められる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <div class="sec-label">
+      <span class="num mono">02 / WHAT WE BRING</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="sec-title">Kairosが、この案件に持ち込めるもの。</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="tag mono">01</span>
+        <div class="icon"></div>
+        <h3>バナー〜LP〜UIを横断する設計力</h3>
+        <p>広告バナーの訴求設計からLPの構成、プロダクトUIの整合性まで、
+          一貫した視点でアウトプットを繋げます。</p>
+      </div>
+      <div class="value-card">
+        <span class="tag mono">02</span>
+        <div class="icon"></div>
+        <h3>国内チームによる高速レスポンス</h3>
+        <p>すべて国内メンバーで対応するため、ニュアンスのすり合わせや
+          急な差し戻しにも即座に対応できます。</p>
+      </div>
+      <div class="value-card">
+        <span class="tag mono">03</span>
+        <div class="icon"></div>
+        <h3>長期運用を見据えた"型化"</h3>
+        <p>都度ゼロから作るのではなく、コンポーネント化・テンプレート化を進め、
+          制作コストを右肩下がりにしていきます。</p>
+      </div>
+      <div class="value-card">
+        <span class="tag mono">04</span>
+        <div class="icon"></div>
+        <h3>数字を見るデザイン</h3>
+        <p>CTR・CVRなど、施策の目的に応じてビジュアルの意図を言語化し、
+          「なぜこの表現か」を説明できる制作を行います。</p>
+      </div>
+      <div class="value-card">
+        <span class="tag mono">05</span>
+        <div class="icon"></div>
+        <h3>フルリモート前提の運用設計</h3>
+        <p>非同期でも滞らない進行フローと、ドキュメント・デザインガイドラインの
+          整備までセットで対応します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="sec-label">
+      <span class="num mono">03 / ROUTE</span>
+      <span class="line"></span>
+    </div>
+    <h2 class="sec-title">出航までの、想定ルート。</h2>
+    <div class="route">
+      <div class="route-step">
+        <div class="point"></div>
+        <div class="content">
+          <div class="stage mono">WEEK 1</div>
+          <h3>ヒアリング・現状デザインの把握</h3>
+          <p>既存バナー／LP／UIの資産を確認し、トンマナ・訴求パターン・KPIをすり合わせます。</p>
+        </div>
+      </div>
+      <div class="route-step">
+        <div class="point"></div>
+        <div class="content">
+          <div class="stage mono">WEEK 2-3</div>
+          <h3>トライアル制作（1〜2本）</h3>
+          <p>実案件でバナー or LPを試作し、スピード感と品質基準をすり合わせる期間とします。</p>
+        </div>
+      </div>
+      <div class="route-step">
+        <div class="point"></div>
+        <div class="content">
+          <div class="stage mono">MONTH 2〜</div>
+          <h3>継続運用フェーズへ移行</h3>
+          <p>定例の依頼フローを確立し、UIデザインの改善提案も並行して進めていきます。</p>
+        </div>
+      </div>
+      <div class="route-step">
+        <div class="point"></div>
+        <div class="content">
+          <div class="stage mono">継続</div>
+          <h3>デザイン資産の型化・引き継ぎ整備</h3>
+          <p>テンプレート・ガイドラインを蓄積し、長期的な制作コストの最適化を図ります。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>この船に、Kairosという漕ぎ手を。</h2>
+    <p>
+      ポートフォリオ・キャリアシートと合わせ、まずは一度お話しさせてください。
+      長期で伴走できる体制と実績を、具体的にご説明いたします。
+    </p>
+    <a href="#" class="cta-btn">まずはメッセージで相談する →</a>
+    <div class="footer-note mono">KAIROS / WEB制作・システム開発チーム — PROPOSAL FOR CREWTO</div>
+  </div>
+</section>
+
+<footer>
+  © Kairos — Web制作・システム開発チーム
+</footer>
+
+</body>
+</html>
